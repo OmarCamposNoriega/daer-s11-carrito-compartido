@@ -6,8 +6,10 @@ import ItemCarrito from "./ItemCarrito.jsx";
 export default function Carrito() {
   const { items, quitar, vaciar } = useCarrito();
 
-  // TODO 8. El total: la suma de precio × cantidad de cada ítem (el precio llega como texto: Number).
-  const total = 0;
+  const total = items.reduce(
+    (suma, item) => suma + Number(item.precio) * item.cantidad,
+    0,
+  );
 
   return (
     <section aria-label="Carrito de compras" className="card card-body">
@@ -17,7 +19,9 @@ export default function Carrito() {
       ) : (
         <>
           <ul className="list-group mb-3">
-            {/* TODO 9. Un <ItemCarrito> por ítem, con key = id, el ítem y onQuitar → quitar(ese id). */}
+            {items.map((item) => (
+              <ItemCarrito key={item.id} item={item} onQuitar={() => quitar(item.id)} />
+            ))}
           </ul>
           <p className="fw-bold">Total: {soles(total)}</p>
           <button type="button" className="btn btn-outline-danger" onClick={vaciar}>
